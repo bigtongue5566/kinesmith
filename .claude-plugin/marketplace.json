@@ -1,0 +1,8 @@
+{
+  "name": "kinesmith-marketplace",
+  "description": "Kinesmith motion graphics tools and skills for six native rendering engines.",
+  "owner": { "name": "Kinesmith contributors" },
+  "plugins": [
+    { "name": "kinesmith", "source": "./" }
+  ]
+}

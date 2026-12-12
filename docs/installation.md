@@ -2,7 +2,30 @@
 
 需要 `uv` 與支援本機 Plugin 的 Codex／Claude Code。Python 由 uv 管理；沒有 API key、付費 renderer 或額外生成模型需求。工具首次下載需要網路，下載後可用 `uv run --all-extras --offline` 重現。Python 套件平台 wheel 與瀏覽器／GPU 支援依 OS 實際情況判斷。
 
-在解壓後 Plugin 根目錄執行：
+## 從 GitHub 安裝外掛
+
+依平台選擇一組指令。GitHub 來源使用 `kinesmith-marketplace`，可直接從儲存庫根目錄安裝，無須先打包。若使用下方的本地發行包 `kinesmith-local`，可略過這一步。
+
+**Codex**
+
+```powershell
+codex plugin marketplace add https://github.com/bigtongue5566/kinesmith
+codex plugin add kinesmith@kinesmith-marketplace
+codex plugin list --marketplace kinesmith-marketplace
+```
+
+**Claude Code**
+
+```powershell
+claude plugin marketplace add bigtongue5566/kinesmith
+claude plugin install kinesmith@kinesmith-marketplace --scope user
+```
+
+安裝後開新對話，使用 `kinesmith-setup` 檢查本機依賴。
+
+## 設定本機渲染工具
+
+在已安裝或解壓後的 Plugin 根目錄執行以下指令。
 
 ```powershell
 uv sync --python 3.11 --all-extras --locked
@@ -14,7 +37,7 @@ uv run --all-extras scripts/validate_plugins.py
 
 受限環境可把 `UV_CACHE_DIR` 與 `UV_PYTHON_INSTALL_DIR` 設成可寫位置；不要變更使用者 HOME。`KINESMITH_CHROMIUM` 可指定既有 Chromium。以上安裝全部引擎；只需要瀏覽器時可省略 `--all-extras`。**uv run 也需保持同一 extras 選項，否則 uv 會移除先前同步的選用引擎**。完整版本以 `uv.lock` 為準；目前 Blender helper 使用 bpy wheel，doctor 會回報實際可用性。FFmpeg 由 imageio-ffmpeg 提供的本地程式使用，保留其實際 build 與 encoder 資訊。
 
-## Codex
+## Codex 本地發行包與專案角色
 
 先建立發行包與本地 marketplace：
 
@@ -35,7 +58,7 @@ uv run --all-extras scripts/install_codex_roles.py --project "<作品目錄>"
 
 安裝器遇到已修改的同名角色拒絕覆寫，不更改全局設定。Codex 必須將該作品目錄視為 trusted project 才會載入其原生自訂角色；在 Codex 正常開啟並信任該作品後開新聊天。可委派 `kinesmith_motion_director`、`kinesmith_motion_designer`、`kinesmith_generative_3d_artist`、`kinesmith_audio_visual_designer`、`kinesmith_render_visual_critic`。原生 spawn 的 `agent_type` inventory 應包含五個角色；不指定模型，繼承目前對話。安裝器不自動替使用者信任真實專案。
 
-## Claude Code
+## Claude Code 本地發行包
 
 同一個發行 Plugin 含 `.claude-plugin/plugin.json`、共用 `skills/` 及原生 `agents/`：
 

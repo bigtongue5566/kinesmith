@@ -4,6 +4,17 @@
 
 [GitHub Releases](https://github.com/bigtongue5566/kinesmith/releases) 提供可安裝 Plugin、雙平台 marketplace 與可編輯作品包。原始碼採 MIT 授權。
 
+## 從 GitHub 安裝
+
+在 Codex 的外掛頁面新增 Marketplace，貼上 `https://github.com/bigtongue5566/kinesmith`，再選擇 **Kinesmith** 安裝。也可以在終端機執行以下指令。
+
+```powershell
+codex plugin marketplace add https://github.com/bigtongue5566/kinesmith
+codex plugin add kinesmith@kinesmith-marketplace
+```
+
+在 Claude Code 對話中執行 `/plugin install kinesmith --marketplace bigtongue5566/kinesmith`。兩個平台安裝後請開新對話。首次渲染前，請依[安裝文件](docs/installation.md)設定本機引擎。
+
 ![六引擎實際渲染 Contact Sheet](assets/gallery-contact-sheet.jpg)
 
 [觀看六引擎展示影片](https://github.com/bigtongue5566/kinesmith/releases/download/v0.1.0/orbital-craft.mp4) · [驗收紀錄與已知限制](docs/acceptance.md)
