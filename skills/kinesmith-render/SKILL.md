@@ -16,5 +16,6 @@ description: Render, composite, inspect and verify Kinesmith animation projects 
 3. 檢查黑畫面、重複影格、亮度突變的候選區段；這些是 heuristic flags，可能是刻意停格／閃爍，必須看時間與上下文。
 4. 音畫 cue 比較原始秒數、偏移、量化後影格，報告最多半影格的四捨五入誤差；尾音獨立於 score 主體長度處理。
 5. 重渲染短區段並比較 frame hashes，確認可重現；修改單一場景時驗證其餘來源雜湊與快取未變。
+6. 若製作了原創配樂，依[音畫協作流程](../kinesmith-audio-visual/SKILL.md)對成片複查代表段落。Motion Report 列出實際使用的作曲工具、交接檔與音軌來源、目標和避免項目、試配結果及修訂。分開記錄音訊量測、編曲對照與主觀聽感，不能只憑響度、同步或套件已安裝就聲稱符合主題或使用了 Opusmith。
 
 自動檢查不能證明文字無裁切、所有轉場舒服或音樂好聽。人工檢視未執行的項目在繁體中文 Motion Report 中寫「未驗證」。授權依 [license guidance](../kinesmith/references/licenses.md) 記錄。

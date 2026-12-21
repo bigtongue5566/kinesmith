@@ -1,6 +1,6 @@
 [project]
 name = "kinesmith"
-version = "0.1.0"
+version = "0.1.1"
 description = "Agent-native motion graphics studio for Codex and Claude Code"
 requires-python = ">=3.11,<3.14"
 license = "MIT"
