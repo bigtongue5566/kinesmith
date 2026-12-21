@@ -81,6 +81,8 @@ def main(argv=None):
     p.add_argument('project')
     p.add_argument('--output', required=True)
     p.add_argument('--request', default='請依場景情緒與指定 cue 創作配樂。')
+    p.add_argument('--require-music-brief', action='store_true',
+                   help='原創配樂交接前檢查 music_brief 與場景 intent')
     p = sub.add_parser('joint-request', help='建立限定範圍的雙向修訂需求')
     p.add_argument('contract')
     p.add_argument('--output', required=True)
@@ -138,7 +140,7 @@ def main(argv=None):
         elif args.command == 'handoff':
             from .interchange import make_visual_request, write_contract
             _, path = load_project(args.project)
-            data = make_visual_request(path, request=args.request)
+            data = make_visual_request(path, request=args.request, require_brief=args.require_music_brief)
             write_contract(args.output, data)
             result = {'output': args.output, 'mode': data['mode'], 'requests': data['requests']}
         elif args.command == 'joint-request':

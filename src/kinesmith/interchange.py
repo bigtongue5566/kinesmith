@@ -177,8 +177,29 @@ def write_contract(path: str | Path, value: dict) -> Path:
     return path
 
 
+def _music_request(obj: dict, request: str, require_brief: bool) -> str:
+    """Keep the AV v1 request portable without copying arbitrary prompt/brief files."""
+    brief = obj.get("music_brief")
+    if brief is None:
+        if require_brief:
+            raise ValueError("原創配樂請先在 project.json 填寫 music_brief")
+        return request
+    labels = {"theme": "主題與受眾", "target": "情緒與張力變化", "avoid": "避免",
+              "palette": "編曲與音色", "review": "試配檢查"}
+    lines = [request]
+    for key, label in labels.items():
+        field = brief.get(key) if isinstance(brief, dict) else None
+        if not isinstance(field, str) or not field.strip():
+            raise ValueError(f"music_brief.{key} 需要非空白文字")
+        lines.append(f"{label}：{field.strip()}")
+    if require_brief and not any(s.get("intent", "").strip() for s in obj.get("scenes", [])):
+        raise ValueError("原創配樂至少需要一個場景的 intent，描述該段的音樂動作")
+    return "\n".join(lines)
+
+
 def make_visual_request(project: str | Path | dict, *, fps: Any | None = None,
                         request: str = "請依場景情緒與指定 cue 創作配樂。",
+                        require_brief: bool = False,
                         music_source: dict | None = None) -> dict:
     """Turn a Kinesmith project timeline into a portable request for an installed skill.
 
@@ -212,9 +233,13 @@ def make_visual_request(project: str | Path | dict, *, fps: Any | None = None,
                                       name=scene.get("title", scene["id"]),
                                       intent=scene.get("intent", "")))
     value["capabilities"] = ["scene-cues", "revision-requests"]
-    value["duration"]["timeline_seconds"] = max((e["end_seconds"] for e in value["events"]), default=0)
+    # A picture may intentionally hold beyond the final scene.
+    value["duration"]["timeline_seconds"] = max(
+        float(rational(obj.get("duration_frames", 0)) / rate),
+        max((e["end_seconds"] for e in value["events"]), default=0),
+    )
     value["requests"].append({"id": "music-001", "target": "music", "scope": "music",
-                               "text": request, "status": "proposed"})
+                               "text": _music_request(obj, request, require_brief), "status": "proposed"})
     if music_source:
         value["sources"].append(deepcopy(music_source))
         value["links"].append({"relation": "score-for-picture", "visual_sha256": source["sha256"],

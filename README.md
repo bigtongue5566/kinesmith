@@ -55,7 +55,9 @@ uv run --all-extras scripts/build_release.py
 
 使用方法見 [安裝](docs/installation.md)、[專業知識](docs/knowledge-base.md)、[渲染與作品格式](docs/rendering.md)、[Opusmith Adapter](docs/opusmith.md)、[授權](docs/licenses.md)、[實際驗收與限制](docs/acceptance.md)。`examples/` 保存可編輯原生來源，`outputs/` 保存實際渲染、Contact Sheet 與驗證報告。可用 `uv run --all-extras kinesmith init <目錄>` 建立作品；`validate`、`render`、`qa`、`revise` 的參數以 `--help` 為準。
 
-Opusmith 保持獨立：一般音訊可直接做 Audio-Reactive MoGraph；安裝 Opusmith 時透過版本與能力偵測的 Adapter，以及可攜 AV Contract 協作 Music-First、Visual-First、Joint Creation。外部音樂專案唯讀，音符、歌詞、人聲時間精度與效果尾音分開記錄，不假設通用 Plugin-to-Plugin API。
+需要原創 BGM 時，Kinesmith 會先依主題規劃音樂，再試配代表段落。若目前工作階段有可用的 Opusmith 作曲 Skill，主要 Agent 預設使用它，不必另外點名。使用者指定的工具、既有音樂與無聲要求優先。詳見[主題與試配](docs/opusmith.md#主題與試配)。
+
+一般音訊可直接做 Audio-Reactive MoGraph。Opusmith 保持獨立，透過 Adapter 與可攜 AV Contract 支援 Music-First、Visual-First、Joint Creation。外部音樂專案唯讀，音符、歌詞、人聲時間精度與效果尾音分開記錄。
 
 每件作品保留 Prompt／修訂歷史、Motion Brief、原生來源、素材授權、工具版本、來源校驗、音樂與動畫版本關聯、影片預覽與 Motion Report。文件預設繁體中文。核心使用免費開源工具與 Web 標準；第三方軟體、字型、聲庫、素材與編碼器的實際授權義務仍需依作品記錄。
 

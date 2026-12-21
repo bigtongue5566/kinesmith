@@ -11,6 +11,8 @@ description: Create professional editable motion graphics, animated explainers, 
 
 理解用途、片長、比例、觀眾與可修改範圍；資訊不足採合理預設並記錄。保存原始 Prompt、繁體中文 Motion Brief、場景時間表、素材授權、可編輯來源與修訂理由。先設計主訊息、視線順序、動作因果與片尾落點，再寫動畫。做代表性影格及短動態，自我評審後擴展；不必為例行創作步驟等待批准。
 
+在分鏡階段判斷聲音需求。需要原創 BGM（包括試配或重配）時，主動讀取[音畫協作流程](../kinesmith-audio-visual/SKILL.md)。目前工作階段有可用的 Opusmith 作曲 Skill 就預設使用它，不必等使用者點名。先寫主題配樂需求並試配代表段落，再擴展全曲。使用者指定的音樂、工具、無聲或僅改畫面等限制優先。
+
 按需讀取，避免一次載入所有知識：
 
 - 構圖、色彩、字體、階層：[visual-design](references/visual-design.md)。

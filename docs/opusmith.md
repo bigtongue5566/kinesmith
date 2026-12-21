@@ -35,6 +35,28 @@ write_contract(path.with_name("relocated.av.json"), relocated)
 
 MIDI 是獨立、成熟的交接介面：使用 `mido` 讀取同步 SMF type 0/1 的 tempo 變化、Meter、Notes、Velocity、CC、Marker 及 Lyrics；拒絕 type 2／SMPTE／重疊同音歧義。原生 USTX `0.10` 可讀取音符、tick resolution、tempo changes 及以 bar 定位的 Meter，保留來源檔且不執行聲庫。
 
+## 主題與試配
+
+需要新配樂且使用者沒有指定其他作法時，主要 Agent 預設使用目前工作階段提供的 Opusmith 作曲 Skill。只同步現有音訊、要求靜音、僅改畫面時不啟動作曲。沒有可用的 Opusmith 時，仍可依相同需求用本機工具完成並如實註明。CLI 不會偵測宿主的 Skill 清單或啟動其他模型。
+
+例如「給一般觀眾的資安事件月報」希望傳達警戒感，可在專案根層加入以下欄位。
+
+```json
+{
+  "music_brief": {
+    "theme": "資安事件月報，觀眾需要邊看數據邊理解風險",
+    "target": "開場建立警覺，事件揭露時加壓，防詐提醒時收束",
+    "avoid": "避免舒緩的長音鋪滿全片，也避免警報搶走觀眾對文字的注意",
+    "palette": "以短促低音和切分鼓點推進，重大數字前短暫抽掉鼓組",
+    "review": "檢查開場能否辨認脈衝、數字揭露前有無留白、片尾是否降密度"
+  }
+}
+```
+
+在主要場景物件寫入 `intent`，例如「第 4.5 秒顯示受影響家數，提前半拍收鼓，數字出現時落重音」。場景有多個重疊圖層時，可將音樂動作寫在主圖層。若同樣是資安題材，但目的是安撫受害者、說明復原步驟，應改用穩定脈衝及較少突發音效。兩者不共用固定曲風或 BPM。
+
+先把代表段落放回畫面，對照樂譜和實際音軌。若開頭只有延音、數字前後伴奏密度相同，可將低音改為短奏並在揭露前留白，匹配響度後再比較。記錄時間、改動和可核實證據。音樂是否引起預期感受仍需聆聽判斷。
+
 ## 三種模式
 
 Music-First：
@@ -48,10 +70,10 @@ uv run --all-extras kinesmith import-opusmith "C:/作品/Opusmith-Project" --out
 Visual-First：
 
 ```powershell
-uv run --all-extras kinesmith handoff "work/project.json" --output "work/score-request.av.json"
+uv run --all-extras kinesmith handoff "work/project.json" --require-music-brief --output "work/score-request.av.json"
 ```
 
-`make_visual_request` 將原始 scene frame 範圍及情緒轉為 `scene` cue，附音樂需求及視覺來源 SHA256。主要 Agent 讀取此檔並使用已安裝的 Opusmith Skill 作曲；未安裝時可把該檔交給其他音樂工作流程。Kinesmith 不擅自啟動額外模型。
+`--require-music-brief` 檢查五個欄位和至少一段非空白的場景意圖。它只檢查資料完整性，無法判斷音樂品質。既有專案可省略此旗標與 `music_brief`。有填寫時，`make_visual_request` 將其附在 `--request` 文字後方，沿用 AV v1 的 `requests[].text`。每個 `scene` 事件保留起訖影格、名稱與 `intent`。主要 Agent 讀回需求作曲，再用 `import-opusmith` 匯入實際版本，確認畫面使用的 Master 與來源一致。只寫出需求檔時，狀態仍為 `proposed`。
 
 Joint Creation：
 
